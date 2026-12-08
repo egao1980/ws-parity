@@ -3,8 +3,8 @@
   :description "Interop canary: ws-protocol accept vs Python websockets / Node ws"
   :author "egao1980"
   :license "MIT"
-  :depends-on ((:version "ws-protocol" "0.4.2")
-               (:version "ws-backend-websocket-driver" "0.4.3")
+  :depends-on ((:version "ws-protocol" "0.6.0")
+               (:version "ws-backend-websocket-driver" "0.8.0")
                "websocket-driver"
                "websocket-driver-server"
                "clack"
