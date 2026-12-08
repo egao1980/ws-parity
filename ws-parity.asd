@@ -11,6 +11,7 @@
                "clack-handler-hunchentoot"
                "hunchentoot"
                (:version "parity-harness" "0.1.0")
+               (:version "http-backend-async" "0.5.2")
                "uiop"
                "alexandria"
                "rove")
