@@ -29,13 +29,12 @@
           :stop ,(if ssl nil t))
          (multiple-value-bind (,proc ,port ,url-var ,log)
              (start-peer-server ,kind :ssl ,ssl)
-           (declare (ignore ,port))
+           (declare (ignore ,port ,log))
            (unwind-protect
                 (let (,@(when close-var
                           `((,close-var (lambda ()
                                           (parse-close-code
-                                           (ignore-errors
-                                             (uiop:read-file-string ,log))))))))
+                                           (ph:peer-log-text ,proc)))))))
                   ,@body)
              (stop-peer-server ,proc))))))
 
@@ -126,11 +125,7 @@ closes from the Lisp client so the peer can record the code."
 
 (defun foreign-echo (kind url payload &key binary)
   (let* ((cmd (client-command kind url payload 1000 :binary binary))
-         (out (uiop:run-program cmd
-                                :directory (peer-workdir kind)
-                                :output :string
-                                :error-output :string
-                                :ignore-error-status t)))
+         (out (ph:run-peer cmd :directory (peer-workdir kind))))
     (or (loop for line in (uiop:split-string out :separator '(#\newline))
               for trimmed = (string-trim '(#\space #\return) line)
               when (and (plusp (length trimmed))
@@ -141,10 +136,6 @@ closes from the Lisp client so the peer can record the code."
 
 (defun foreign-close-code (kind url)
   (let* ((cmd (client-command kind url "close-probe" 1000))
-         (out (uiop:run-program cmd
-                                :directory (peer-workdir kind)
-                                :output :string
-                                :error-output :string
-                                :ignore-error-status t)))
+         (out (ph:run-peer cmd :directory (peer-workdir kind))))
     (or (parse-close-code out)
         (error "foreign client ~a produced no CLOSE line~%~a" kind out))))

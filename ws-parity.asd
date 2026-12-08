@@ -1,16 +1,17 @@
 (defsystem "ws-parity"
-  :version "0.1.1"
+  :version "0.1.2"
   :description "Interop canary: ws-protocol accept vs Python websockets / Node ws"
   :author "egao1980"
   :license "MIT"
-  :depends-on ((:version "ws-protocol" "0.4.2")
-               (:version "ws-backend-websocket-driver" "0.4.3")
+  :depends-on ((:version "ws-protocol" "0.6.0")
+               (:version "ws-backend-websocket-driver" "0.8.0")
                "websocket-driver"
                "websocket-driver-server"
                "clack"
                "clack-handler-hunchentoot"
                "hunchentoot"
-               "usocket"
+               (:version "parity-harness" "0.1.0")
+               (:version "http-backend-async" "0.5.2")
                "uiop"
                "alexandria"
                "rove")
