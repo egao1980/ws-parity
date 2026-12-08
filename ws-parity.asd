@@ -1,5 +1,5 @@
 (defsystem "ws-parity"
-  :version "0.1.1"
+  :version "0.1.2"
   :description "Interop canary: ws-protocol accept vs Python websockets / Node ws"
   :author "egao1980"
   :license "MIT"
@@ -10,7 +10,7 @@
                "clack"
                "clack-handler-hunchentoot"
                "hunchentoot"
-               "usocket"
+               (:version "parity-harness" "0.1.0")
                "uiop"
                "alexandria"
                "rove")
