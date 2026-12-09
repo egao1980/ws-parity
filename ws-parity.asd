@@ -1,7 +1,7 @@
 (defsystem "ws-parity"
   :version "0.1.2"
   :description "Interop canary: ws-protocol accept vs Python websockets / Node ws"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ((:version "ws-protocol" "0.6.0")
                (:version "ws-backend-websocket-driver" "0.8.0")
