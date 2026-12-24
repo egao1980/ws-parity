@@ -14,7 +14,7 @@
                (:version "http-backend-async" "0.5.2")
                "uiop"
                "alexandria"
-               "rove")
+               (:version "rove" "0.15.1"))
   :properties (:cl-repo
                (:ci (:with ("ws-protocol" "dissect" "http-backend-async"
                              "event-backend-libuv" "cl-stack-ssl"
@@ -30,7 +30,7 @@
   :in-order-to ((test-op (test-op "ws-parity/tests"))))
 
 (defsystem "ws-parity/tests"
-  :depends-on ("ws-parity" "rove")
+  :depends-on ("ws-parity" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
